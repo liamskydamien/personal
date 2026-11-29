@@ -175,6 +175,9 @@ const en = {
     education: 'Education',
     comingSoon: 'Coming soon',
     footerTagline: 'Designer · Developer · Product Owner',
+    travel: 'Places I’ve been',
+    travelCountries: 'countries visited',
+    travelHint: 'Drag the globe, or hover a flag',
   },
   footer: {
     copyright: '© 2026 Liam Hess · Built with AI and Passion',
@@ -775,6 +778,9 @@ const de: typeof en = {
     education: 'Ausbildung',
     comingSoon: 'Bald',
     footerTagline: 'Designer · Entwickler · Product Owner',
+    travel: 'Wo ich schon war',
+    travelCountries: 'Länder bereist',
+    travelHint: 'Globus ziehen oder über eine Flagge fahren',
   },
   footer: {
     copyright: '© 2026 Liam Hess · Mit KI und Leidenschaft gebaut',

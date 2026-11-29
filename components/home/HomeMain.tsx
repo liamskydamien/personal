@@ -19,6 +19,7 @@ import {
   YOURT_SHOTS,
 } from "@/lib/yourt/content";
 import { SocialLinks } from "./HomeSidebar";
+import { TravelGlobe } from "./TravelGlobe";
 
 const CURRENT_YEAR = 2026;
 const AXIS_START = 2018;
@@ -240,6 +241,11 @@ export function HomeMain() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section id="travel">
+        <SectionTitle title={t.home.travel} />
+        <TravelGlobe />
       </section>
 
       <div className="lp-grid-2 lp-grid-top">

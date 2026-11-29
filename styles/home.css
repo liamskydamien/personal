@@ -348,6 +348,73 @@ body:has(.lp, .lp-sub)::before { display: none; }
   .lp-flagship:hover .lp-shots img:nth-child(3) { transition-delay: 0.08s; }
 }
 
+/* ---------- Travel globe ---------- */
+.lp-travel {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: center;
+}
+@media (min-width: 900px) {
+  .lp-travel { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 48px; }
+}
+/* The globe is drawn larger than its card and cropped, like looking down at the planet. */
+.lp-globe {
+  padding: 0;
+  overflow: hidden;
+  aspect-ratio: 13 / 10;
+  background: linear-gradient(160deg, #1b1b1b, var(--lp-card) 55%);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.lp-globe[data-ready] { opacity: 1; }
+.lp-globe canvas {
+  /* absolute so the card's aspect-ratio, not the canvas bitmap, sets the size */
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y; /* horizontal drags spin the globe, vertical ones still scroll */
+}
+.lp-globe canvas[data-dragging] { cursor: grabbing; }
+
+.lp-travel-side { display: flex; flex-direction: column; gap: 18px; }
+.lp-travel-big { font-size: 20px; letter-spacing: -0.02em; }
+.lp-travel-big strong { font-size: 32px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.lp-travel-hint { margin-top: 4px; min-height: 1.5em; color: var(--lp-fg-faint); font-size: 14px; }
+
+.lp-flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.lp-flags button {
+  display: block;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--lp-muted-bg);
+  box-shadow: 0 0 0 1px var(--lp-hair);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.lp-flags svg { display: block; width: 100%; height: 100%; }
+.lp-flags button:hover,
+.lp-flags button:focus-visible,
+.lp-flags button[aria-pressed="true"] {
+  transform: translateY(-2px) scale(1.1);
+  box-shadow: 0 0 0 2px var(--lp-accent);
+  outline: none;
+}
+
 /* ---------- Career chart ---------- */
 .lp-chart { gap: 18px; }
 .lp-chart-head {
@@ -639,4 +706,5 @@ body:has(.lp, .lp-sub)::before { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .lp-aside, .lp-main { animation: none; }
   .lp-shots img { transition: none; }
+  .lp-globe { transition: none; }
 }
