@@ -163,7 +163,7 @@ const en = {
     legendZdh: 'ZDH-ZERT',
     legendFreelance: 'Freelance',
     legendOther: 'Elsewhere',
-    flagship: 'Products I own',
+    flagship: 'Products I worked on',
     secacamLine: 'The app behind ZEISS trail cameras',
     secacamPill: '200K+ downloads',
     yourtLine: 'Lineup, friends and money for festival weekends',
