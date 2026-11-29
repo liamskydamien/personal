@@ -4,6 +4,7 @@ import Link from "next/link";
 import posthog from "posthog-js";
 import { ArrowLeft } from "lucide-react";
 import { useEffect, useState } from "react";
+import { ProfileAvatar } from "@/components/ProfileAvatar";
 import { useLocale, useProfile } from "@/lib/i18n/LocaleProvider";
 import { HomeFooter } from "@/components/home/HomeMain";
 
@@ -74,7 +75,7 @@ function SubHeader({ back }: Readonly<{ back?: SubPageBack }>) {
           </Link>
         ) : (
           <Link href="/" className="lp-subhead-id" onClick={() => posthog.capture("subpage_home_clicked")}>
-            <span className="lp-avatar lp-avatar-xs" aria-hidden="true">{profile.initials}</span>
+            <ProfileAvatar size="xs" />
             <span>{profile.name}</span>
           </Link>
         )}
@@ -87,7 +88,7 @@ function SubHeader({ back }: Readonly<{ back?: SubPageBack }>) {
               title={profile.name}
               onClick={() => posthog.capture("subpage_home_clicked")}
             >
-              <span className="lp-avatar lp-avatar-xs" aria-hidden="true">{profile.initials}</span>
+              <ProfileAvatar size="xs" />
             </Link>
           )}
           <a

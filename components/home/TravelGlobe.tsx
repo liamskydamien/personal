@@ -8,6 +8,7 @@ import {
 } from "country-flag-icons/react/1x1";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { VISITED, countryName, type VisitedIso } from "@/lib/travel/visited";
+import { currentTheme, subscribeTheme, type Theme } from "@/lib/theme";
 
 const FLAGS: Record<VisitedIso, typeof DE> = {
   DE, FR, BE, NL, DK, LU, "GB-ENG": GB_ENG, IE, ES, PT, IT, VA, GR, PL, AT, TR,
@@ -55,9 +56,13 @@ function rotationFor(lonDeg: number, latDeg: number, tx: number, ty: number, cur
 }
 
 /** Colours follow the .lp palette in styles/home.css. */
-const LAND = [248, 248, 248];
 const VISITED_RGB = [16, 185, 129]; // emerald-500, a shade under --lp-accent
-const ACTIVE_RGB = [110, 231, 183]; // emerald-300, the hovered country
+
+/** Canvas colours per theme (canvas can't read the CSS light-dark() tokens). */
+const PALETTE: Record<Theme, { body: [string, string]; edge: string; land: number[]; active: number[]; rim: number[] }> = {
+  dark: { body: ["#0b0b0b", "#050505"], edge: "rgba(255,255,255,0.12)", land: [248, 248, 248], active: [110, 231, 183], rim: [255, 255, 255] },
+  light: { body: ["#ffffff", "#ececec"], edge: "rgba(0,0,0,0.12)", land: [24, 24, 24], active: [4, 120, 87], rim: [0, 0, 0] },
+};
 
 /**
  * Dotted, draggable orthographic globe on a 2D canvas.
@@ -95,6 +100,7 @@ function Globe({ focus }: { focus: VisitedIso | null }) {
     let raf = 0;
     let visible = true;
     let alive = true;
+    let theme = currentTheme();
 
     const controller = new AbortController();
     fetch("/travel/globe-dots.json", { signal: controller.signal })
@@ -141,16 +147,18 @@ function Globe({ focus }: { focus: VisitedIso | null }) {
       const c = w * CENTER_X;
       const cy = h * CENTER_Y;
       ctx.clearRect(0, 0, w, h);
+      const pal = PALETTE[theme];
+      const LAND = pal.land, ACTIVE_RGB = pal.active;
 
       // Sphere body: a faint lit disc so the back of the globe reads as solid.
       const body = ctx.createRadialGradient(c - r * 0.35, cy - r * 0.4, r * 0.1, c, cy, r);
-      body.addColorStop(0, "#0b0b0b");
-      body.addColorStop(1, "#050505");
+      body.addColorStop(0, pal.body[0]);
+      body.addColorStop(1, pal.body[1]);
       ctx.fillStyle = body;
       ctx.beginPath();
       ctx.arc(c, cy, r, 0, Math.PI * 2);
       ctx.fill();
-      ctx.strokeStyle = "rgba(255,255,255,0.12)";
+      ctx.strokeStyle = pal.edge;
       ctx.lineWidth = dpr;
       ctx.stroke();
 
@@ -202,8 +210,8 @@ function Globe({ focus }: { focus: VisitedIso | null }) {
 
       // Rim light
       const rim = ctx.createRadialGradient(c, cy, r * 0.82, c, cy, r);
-      rim.addColorStop(0, "rgba(255,255,255,0)");
-      rim.addColorStop(1, "rgba(255,255,255,0.10)");
+      rim.addColorStop(0, rgba(pal.rim, 0));
+      rim.addColorStop(1, rgba(pal.rim, 0.10));
       ctx.fillStyle = rim;
       ctx.beginPath();
       ctx.arc(c, cy, r, 0, Math.PI * 2);
@@ -305,8 +313,14 @@ function Globe({ focus }: { focus: VisitedIso | null }) {
     // focus changes come from React; nudge the loop when they do
     canvas.addEventListener("globe:kick", kick);
 
+    const unsubscribeTheme = subscribeTheme(() => {
+      theme = currentTheme();
+      kick();
+    });
+
     return () => {
       alive = false;
+      unsubscribeTheme();
       controller.abort();
       cancelAnimationFrame(raf);
       ro.disconnect();

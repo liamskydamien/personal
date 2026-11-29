@@ -184,6 +184,9 @@ const en = {
     imprintLink: 'Imprint',
     backgroundLink: 'CV',
     privacySettingsLink: 'Privacy settings',
+    themeLabel: 'Theme',
+    themeLight: 'Light mode',
+    themeDark: 'Dark mode',
   },
   consent: {
     bannerAriaLabel: 'Cookie consent',
@@ -787,6 +790,9 @@ const de: typeof en = {
     imprintLink: 'Impressum',
     backgroundLink: 'Lebenslauf',
     privacySettingsLink: 'Datenschutz',
+    themeLabel: 'Farbschema',
+    themeLight: 'Heller Modus',
+    themeDark: 'Dunkler Modus',
   },
   consent: {
     bannerAriaLabel: 'Cookie-Einwilligung',

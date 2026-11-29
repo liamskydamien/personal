@@ -15,16 +15,16 @@ export function CookieBanner() {
       role="region"
       aria-label={t.consent.bannerAriaLabel}
     >
-      <div className="cookie-banner-inner page">
+      <div className="cookie-banner-inner">
         <div className="cookie-banner-copy">
           <p className="cookie-banner-title">{t.consent.bannerTitle}</p>
           <p className="cookie-banner-text">{t.consent.bannerText}</p>
         </div>
         <div className="cookie-banner-actions">
-          <button type="button" className="btn btn-ghost" onClick={reject}>
+          <button type="button" className="cookie-btn cookie-btn-ghost" onClick={reject}>
             {t.consent.reject}
           </button>
-          <button type="button" className="btn btn-primary" onClick={accept}>
+          <button type="button" className="cookie-btn cookie-btn-primary" onClick={accept}>
             {t.consent.accept}
           </button>
         </div>

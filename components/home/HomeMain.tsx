@@ -6,6 +6,7 @@ import posthog from "posthog-js";
 import { ArrowUpRight } from "lucide-react";
 import { useLocale, useProfile } from "@/lib/i18n/LocaleProvider";
 import { LanguageSelector } from "@/components/sections/Footer";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { useConsent } from "@/components/consent/ConsentProvider";
 import type { WorkItem } from "@/lib/profile";
 import {
@@ -18,6 +19,7 @@ import {
   YOURT_CASE_STUDY_PATH,
   YOURT_SHOTS,
 } from "@/lib/yourt/content";
+import { ProfileAvatar } from "@/components/ProfileAvatar";
 import { SocialLinks } from "./HomeSidebar";
 import { TravelGlobe } from "./TravelGlobe";
 
@@ -312,7 +314,7 @@ export function HomeFooter() {
   return (
     <footer className="lp-footer">
       <div className="lp-footer-id">
-        <div className="lp-avatar lp-avatar-sm" aria-hidden="true">{profile.initials}</div>
+        <ProfileAvatar size="sm" />
         <div>
           <div className="lp-footer-name">{profile.name}</div>
           <div className="lp-muted">{t.home.footerTagline}</div>
@@ -337,6 +339,7 @@ export function HomeFooter() {
           <a href="https://cv.liamhess.dev" onClick={() => posthog.capture("footer_link_clicked", { label: "cv" })}>
             {t.footer.backgroundLink} <ArrowUpRight width={12} height={12} />
           </a>
+          <ThemeToggle />
           <LanguageSelector />
         </div>
       </div>

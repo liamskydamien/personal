@@ -3,6 +3,7 @@
 import posthog from "posthog-js";
 import { Github, Instagram, Linkedin, Threads } from "iconoir-react";
 import { ArrowUpRight, MapPin } from "lucide-react";
+import { ProfileAvatar } from "@/components/ProfileAvatar";
 import { useLocale, useProfile } from "@/lib/i18n/LocaleProvider";
 import type { RichText } from "@/lib/i18n/translations";
 
@@ -50,9 +51,7 @@ export function HomeSidebar() {
   return (
     <aside className="lp-aside">
       <div className="lp-id">
-        <div className="lp-avatar" aria-hidden="true">
-          {profile.initials}
-        </div>
+        <ProfileAvatar priority />
         <div>
           <h1 className="lp-name">{profile.name}</h1>
           <div className="lp-location">

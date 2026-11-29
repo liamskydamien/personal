@@ -4,7 +4,10 @@ import { HomeFooter, HomeMain } from "@/components/home/HomeMain";
 
 /** Match the mobile browser chrome to the page background. */
 export const viewport: Viewport = {
-  themeColor: "#070707",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
+    { media: "(prefers-color-scheme: dark)", color: "#070707" },
+  ],
 };
 
 export default function Home() {

@@ -10,6 +10,7 @@ import { getProfile } from "@/lib/profile";
 import { LocaleProvider } from "@/lib/i18n/LocaleProvider";
 import type { Locale } from "@/lib/i18n/translations";
 import { PostHogConsent } from "@/components/consent/PostHogConsent";
+import { THEME_COOKIE } from "@/lib/theme-cookie";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -44,11 +45,15 @@ export default async function RootLayout({
 }>) {
   const cookieStore = await cookies();
   const locale = (cookieStore.get("locale")?.value ?? "en") as Locale;
+  // No cookie → no attribute, and CSS follows the OS setting (see lib/theme.ts).
+  const themeCookie = cookieStore.get(THEME_COOKIE)?.value;
+  const theme = themeCookie === "light" || themeCookie === "dark" ? themeCookie : undefined;
 
   return (
     <html
       lang={locale}
-      data-theme="dark"
+      data-theme={theme}
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable}`}
     >
       {/* Extensions like ColorZilla inject attributes on <body> before hydration. */}

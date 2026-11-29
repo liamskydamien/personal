@@ -71,10 +71,10 @@ export function ConsentModal() {
           </span>
         </p>
         <div className="consent-modal-actions">
-          <button type="button" className="btn btn-ghost" onClick={reject}>
+          <button type="button" className="cookie-btn cookie-btn-ghost" onClick={reject}>
             {t.consent.reject}
           </button>
-          <button type="button" className="btn btn-primary" onClick={accept}>
+          <button type="button" className="cookie-btn cookie-btn-primary" onClick={accept}>
             {t.consent.accept}
           </button>
         </div>

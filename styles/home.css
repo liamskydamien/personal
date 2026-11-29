@@ -5,19 +5,39 @@
    imprint pages keep the Nino styling from site.css.
    ============================================================ */
 
-/* Palette shared by the home page (.lp) and sub-pages (.lp-sub, see subpages.css) */
-.lp,
-.lp-sub {
-  --lp-bg: #070707;
-  --lp-card: #141414;
-  --lp-muted-bg: #262626;
-  --lp-fg: #f8f8f8;
-  --lp-fg-muted: #a1a1a1;
-  --lp-fg-faint: #6b6b6b;
-  --lp-hair: rgba(255, 255, 255, 0.08);
-  --lp-hair-hover: rgba(255, 255, 255, 0.18);
-  --lp-accent: #34d399;
+/* Palette shared by the home page, sub-pages, and the cookie consent UI.
+   Each token is light-dark(<light>, <dark>). Which side wins comes from
+   color-scheme: the OS setting by default, or <html data-theme> once the
+   visitor picks one in the footer (see lib/theme.ts). */
+:root {
+  color-scheme: light dark;
+
+  --lp-bg: light-dark(#fafafa, #070707);
+  --lp-card: light-dark(#ffffff, #141414);
+  --lp-card-raised: light-dark(#f4f4f5, #1b1b1b);
+  --lp-muted-bg: light-dark(#ededed, #262626);
+  --lp-fg: light-dark(#0a0a0a, #f8f8f8);
+  --lp-fg-soft: light-dark(#262626, #e5e5e5);  /* pills, chips, body copy on cards */
+  --lp-fg-muted: light-dark(#575757, #a1a1a1);
+  --lp-fg-faint: light-dark(#8a8a8a, #6b6b6b);
+  --lp-hair: light-dark(rgba(0, 0, 0, 0.09), rgba(255, 255, 255, 0.08));
+  --lp-hair-hover: light-dark(rgba(0, 0, 0, 0.2), rgba(255, 255, 255, 0.18));
+  --lp-tint: light-dark(rgba(0, 0, 0, 0.04), rgba(255, 255, 255, 0.05));
+  --lp-dots: light-dark(rgba(0, 0, 0, 0.11), rgba(255, 255, 255, 0.09));
+  --lp-glass: light-dark(rgba(250, 250, 250, 0.78), rgba(7, 7, 7, 0.72));
+  --lp-shadow: light-dark(rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.5));
+  --lp-accent: light-dark(#10b981, #34d399);
+  --lp-accent-ring: light-dark(rgba(16, 185, 129, 0.22), rgba(52, 211, 153, 0.2));
+
+  /* "Solid" = the inverted fill used for primary buttons and the main gantt
+     bar: light chip on the dark page, dark chip on the light page. */
+  --lp-solid: light-dark(#171717, #e5e5e5);
+  --lp-solid-hover: light-dark(#000000, #ffffff);
+  --lp-on-solid: light-dark(#fafafa, #141414);
+  --lp-solid-2: light-dark(#a3a3a3, #8a8a8a);
 }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 
 .lp {
   position: relative;
@@ -31,7 +51,7 @@
 }
 
 /* The page-wide star field from site.css doesn't belong on this layout. */
-body:has(.lp, .lp-sub) { background: #070707; }
+body:has(.lp, .lp-sub) { background: var(--lp-bg); }
 body:has(.lp, .lp-sub)::before { display: none; }
 
 .lp a { color: inherit; text-decoration: none; }
@@ -81,27 +101,29 @@ body:has(.lp, .lp-sub)::before { display: none; }
   left: 40px;
   width: 260px;
   height: 200px;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-image: radial-gradient(var(--lp-dots) 1px, transparent 1px);
   background-size: 14px 14px;
   mask-image: radial-gradient(ellipse at top, #000 20%, transparent 70%);
   pointer-events: none;
 }
 
 .lp-avatar {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
   width: 80px;
   height: 80px;
   border-radius: 999px;
-  display: grid;
-  place-items: center;
-  font-weight: 700;
-  font-size: 28px;
-  letter-spacing: -0.02em;
-  color: #062e22;
-  background: linear-gradient(140deg, #6ee7b7 0%, #10b981 55%, #047857 100%);
+  overflow: hidden;
+  background: var(--lp-muted-bg);
   box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12);
 }
-.lp-avatar-sm { width: 40px; height: 40px; font-size: 14px; box-shadow: none; }
-.lp-avatar-xs { width: 28px; height: 28px; font-size: 11px; box-shadow: none; }
+.lp-avatar img {
+  object-fit: cover;
+  object-position: center 28%;
+}
+.lp-avatar-sm { width: 40px; height: 40px; box-shadow: none; }
+.lp-avatar-xs { width: 28px; height: 28px; box-shadow: none; }
 
 .lp-name {
   margin-top: 20px !important;
@@ -149,13 +171,13 @@ body:has(.lp, .lp-sub)::before { display: none; }
   flex-shrink: 0;
   padding: 7px 14px;
   border-radius: 8px;
-  background: #e5e5e5;
-  color: #141414 !important;
+  background: var(--lp-solid);
+  color: var(--lp-on-solid) !important;
   font-size: 14px;
   font-weight: 500;
   transition: background 0.15s;
 }
-.lp-btn:hover { background: #fff; }
+.lp-btn:hover { background: var(--lp-solid-hover); }
 
 .lp-socials {
   display: flex;
@@ -185,7 +207,7 @@ body:has(.lp, .lp-sub)::before { display: none; }
   gap: 3px;
   color: var(--lp-fg-muted);
   text-decoration: underline !important;
-  text-decoration-color: rgba(255, 255, 255, 0.25) !important;
+  text-decoration-color: var(--lp-hair-hover) !important;
   text-underline-offset: 3px;
 }
 .lp-aside-links a:hover { color: var(--lp-fg); }
@@ -284,7 +306,7 @@ body:has(.lp, .lp-sub)::before { display: none; }
   padding: 2px 8px;
   border-radius: 999px;
   background: var(--lp-muted-bg);
-  color: #e5e5e5;
+  color: var(--lp-fg-soft);
   font-size: 12px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
@@ -317,12 +339,12 @@ body:has(.lp, .lp-sub)::before { display: none; }
 
 .lp-mystery .lp-logo {
   background: transparent;
-  border: 1px dashed rgba(255, 255, 255, 0.3);
+  border: 1px dashed var(--lp-hair-hover);
   color: var(--lp-fg-muted);
   font-weight: 600;
 }
 .lp-card.lp-mystery {
-  background: repeating-linear-gradient(135deg, var(--lp-card) 0 10px, #171717 10px 20px);
+  background: repeating-linear-gradient(135deg, var(--lp-card) 0 10px, var(--lp-card-raised) 10px 20px);
 }
 
 /* Flagship cards — screenshot strip instead of a sparkline */
@@ -363,7 +385,7 @@ body:has(.lp, .lp-sub)::before { display: none; }
   padding: 0;
   overflow: hidden;
   aspect-ratio: 13 / 10;
-  background: linear-gradient(160deg, #1b1b1b, var(--lp-card) 55%);
+  background: linear-gradient(160deg, var(--lp-card-raised), var(--lp-card) 55%);
   opacity: 0;
   transition: opacity 0.6s ease;
 }
@@ -456,8 +478,8 @@ body:has(.lp, .lp-sub)::before { display: none; }
   bottom: 2px;
   min-width: 10px;
   border-radius: 5px;
-  background: #f5f5f5;
-  color: #141414;
+  background: var(--lp-solid);
+  color: var(--lp-on-solid);
   font-size: 11.5px;
   font-weight: 500;
   display: flex;
@@ -467,21 +489,21 @@ body:has(.lp, .lp-sub)::before { display: none; }
 }
 .lp-gantt-bar span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* Employer fills — shared by gantt bars and legend swatches. */
-.lp-emp-zeiss { background: #f5f5f5; color: #141414; }
+.lp-emp-zeiss { background: var(--lp-solid); color: var(--lp-on-solid); }
 .lp-emp-valyra { background: var(--lp-accent); color: #062b1f; }
-.lp-emp-zdh { background: #8a8a8a; color: #141414; }
+.lp-emp-zdh { background: var(--lp-solid-2); color: #141414; }
 .lp-emp-freelance {
   background: transparent;
-  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.55);
+  box-shadow: inset 0 0 0 1.5px light-dark(rgba(0, 0, 0, 0.5), rgba(255, 255, 255, 0.55));
   color: var(--lp-fg);
 }
 .lp-emp-other {
-  background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.35) 0 1.5px, transparent 1.5px 6px);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+  background: repeating-linear-gradient(135deg, light-dark(rgba(0, 0, 0, 0.3), rgba(255, 255, 255, 0.35)) 0 1.5px, transparent 1.5px 6px);
+  box-shadow: inset 0 0 0 1px var(--lp-hair-hover);
   color: var(--lp-fg);
 }
-.lp-gantt-current.lp-emp-zeiss { background: linear-gradient(to right, #f5f5f5 70%, rgba(245, 245, 245, 0.55)); }
-.lp-gantt-current.lp-emp-valyra { background: linear-gradient(to right, var(--lp-accent) 70%, rgba(52, 211, 153, 0.55)); }
+.lp-gantt-current.lp-emp-zeiss { background: linear-gradient(to right, var(--lp-solid) 70%, color-mix(in srgb, var(--lp-solid) 55%, transparent)); }
+.lp-gantt-current.lp-emp-valyra { background: linear-gradient(to right, var(--lp-accent) 70%, color-mix(in srgb, var(--lp-accent) 55%, transparent)); }
 .lp-gantt-axis { margin-top: 2px; }
 .lp-gantt-years {
   display: grid;
@@ -571,7 +593,7 @@ body:has(.lp, .lp-sub)::before { display: none; }
   height: 7px;
   border-radius: 999px;
   background: var(--lp-accent);
-  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.2);
+  box-shadow: 0 0 0 3px var(--lp-accent-ring);
 }
 
 /* ---------- Toolkit ---------- */
@@ -622,6 +644,44 @@ body:has(.lp, .lp-sub)::before { display: none; }
 .lp-footer-links a:hover,
 .lp-footer-links > button:hover { color: var(--lp-fg); }
 
+/* ---------- Theme toggle ---------- */
+/* Active state follows the theme actually in effect — the explicit choice
+   on <html data-theme>, else the OS — so it is right before hydration. */
+.theme-toggle {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px var(--lp-hair);
+}
+.lp-footer-links .theme-btn,
+.theme-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--lp-fg-faint);
+  cursor: pointer;
+  transition: color 0.15s, background-color 0.15s;
+}
+.theme-btn:hover { color: var(--lp-fg); }
+.theme-btn:focus-visible { outline: 2px solid var(--lp-accent); outline-offset: 1px; }
+:root[data-theme="light"] .theme-btn--light,
+:root[data-theme="dark"] .theme-btn--dark {
+  background: var(--lp-muted-bg);
+  color: var(--lp-fg);
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .theme-btn--light { background: var(--lp-muted-bg); color: var(--lp-fg); }
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .theme-btn--dark { background: var(--lp-muted-bg); color: var(--lp-fg); }
+}
+
 /* ============================================================
    Phones
    ============================================================ */
@@ -633,7 +693,7 @@ body:has(.lp, .lp-sub)::before { display: none; }
   .lp-aside { padding-top: max(28px, env(safe-area-inset-top)); }
   .lp-aside::before { left: 0; width: 100%; height: 140px; }
   .lp-id { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
-  .lp-id .lp-avatar { width: 60px; height: 60px; font-size: 21px; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12); }
+  .lp-id .lp-avatar { width: 60px; height: 60px; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12); }
   .lp-name { margin-top: 0 !important; font-size: 24px; }
   .lp-location { margin: 2px 0 0; font-size: 13px; }
   .lp-bio { max-width: none; font-size: 15px; }
