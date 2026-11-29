@@ -1,6 +1,7 @@
 import type { Viewport } from "next";
 import { HomeSidebar } from "@/components/home/HomeSidebar";
 import { HomeFooter, HomeMain } from "@/components/home/HomeMain";
+import { HomeScrollMemory } from "@/components/HomeLink";
 
 /** Match the mobile browser chrome to the page background. */
 export const viewport: Viewport = {
@@ -13,6 +14,7 @@ export const viewport: Viewport = {
 export default function Home() {
   return (
     <div className="lp" id="home">
+      <HomeScrollMemory />
       <div className="lp-shell">
         <HomeSidebar />
         <div className="lp-content">

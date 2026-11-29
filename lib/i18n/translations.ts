@@ -19,8 +19,7 @@ const en = {
     closeMenu: 'Close menu',
     getInTouch: 'Get in touch',
     navigationLabel: 'Navigation',
-    backToWork: 'Back to work',
-    backToSide: 'Back to side projects',
+    back: 'Back',
   },
   hero: {
     line1: 'Designer.',
@@ -625,8 +624,7 @@ const de: typeof en = {
     closeMenu: 'Menü schließen',
     getInTouch: 'Kontakt aufnehmen',
     navigationLabel: 'Navigation',
-    backToWork: 'Zurück zur Arbeit',
-    backToSide: 'Zurück zu den Nebenprojekten',
+    back: 'Zurück',
   },
   hero: {
     line1: 'Designer.',

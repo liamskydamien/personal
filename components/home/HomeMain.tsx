@@ -166,7 +166,7 @@ export function HomeMain() {
 
   return (
     <main className="lp-main">
-      <CareerChart work={profile.work} />
+     {/*  <CareerChart work={profile.work} /> */}
 
       <section>
         <SectionTitle title={t.home.flagship} aside={2} />

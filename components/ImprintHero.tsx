@@ -1,6 +1,6 @@
 'use client';
 
-import Link from "next/link";
+import { HomeLink } from "@/components/HomeLink";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 
 export function ImprintHero() {
@@ -10,9 +10,9 @@ export function ImprintHero() {
   return (
     <section className="hero legal-hero" id="impressum">
       <div className="page">
-        <Link href="/" className="legal-back">
+        <HomeLink className="legal-back">
           {imp.backLink}
-        </Link>
+        </HomeLink>
         <div className="hero-eyebrow" style={{ marginBottom: 20 }}>
           <span className="dot" />
           <span>{imp.eyebrow}</span>

@@ -1,6 +1,6 @@
 'use client';
 
-import Link from "next/link";
+import { HomeLink } from "@/components/HomeLink";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 
 export function BackgroundHero() {
@@ -9,8 +9,7 @@ export function BackgroundHero() {
   return (
     <section className="hero" id="home" style={{ paddingTop: 56, paddingBottom: 32 }}>
       <div className="page">
-        <Link
-          href="/"
+        <HomeLink
           style={{
             display: "flex",
             width: "fit-content",
@@ -23,7 +22,7 @@ export function BackgroundHero() {
           }}
         >
           {t.background.backLink}
-        </Link>
+        </HomeLink>
         <div className="hero-eyebrow" style={{ marginBottom: 20 }}>
           <span className="dot" />
           <span>{t.background.eyebrow}</span>

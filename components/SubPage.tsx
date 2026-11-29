@@ -1,19 +1,14 @@
 'use client';
 
-import Link from "next/link";
 import posthog from "posthog-js";
 import { ArrowLeft } from "lucide-react";
 import { useEffect, useState } from "react";
 import { ProfileAvatar } from "@/components/ProfileAvatar";
 import { useLocale, useProfile } from "@/lib/i18n/LocaleProvider";
 import { HomeFooter } from "@/components/home/HomeMain";
+import { HomeLink } from "@/components/HomeLink";
 
 export type SubPageBack = "work" | "side";
-
-const BACK_HREF: Record<SubPageBack, string> = {
-  work: "/#work",
-  side: "/#side",
-};
 
 /** Hides the header while scrolling down and brings it back on any scroll up. */
 function useHideOnScroll(threshold = 80) {
@@ -65,31 +60,29 @@ function SubHeader({ back }: Readonly<{ back?: SubPageBack }>) {
     >
       <div className="page lp-subhead-inner">
         {back ? (
-          <Link
-            href={BACK_HREF[back]}
+          <HomeLink
             className="lp-subhead-back"
             onClick={() => posthog.capture("subpage_back_clicked", { target: back })}
           >
             <ArrowLeft width={16} height={16} aria-hidden />
-            <span>{back === "work" ? t.nav.backToWork : t.nav.backToSide}</span>
-          </Link>
+            <span>{t.nav.back}</span>
+          </HomeLink>
         ) : (
-          <Link href="/" className="lp-subhead-id" onClick={() => posthog.capture("subpage_home_clicked")}>
+          <HomeLink className="lp-subhead-id" onClick={() => posthog.capture("subpage_home_clicked")}>
             <ProfileAvatar size="xs" />
             <span>{profile.name}</span>
-          </Link>
+          </HomeLink>
         )}
         <div className="lp-subhead-end">
           {back && (
-            <Link
-              href="/"
+            <HomeLink
               className="lp-subhead-home"
               aria-label={profile.name}
               title={profile.name}
               onClick={() => posthog.capture("subpage_home_clicked")}
             >
               <ProfileAvatar size="xs" />
-            </Link>
+            </HomeLink>
           )}
           <a
             className="lp-btn"
