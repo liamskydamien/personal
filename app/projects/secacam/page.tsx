@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
-import { TopNav } from "@/components/TopNav";
+import { SubPage } from "@/components/SubPage";
 import { SecacamHero } from "@/components/secacam/SecacamHero";
 import { SecacamOwnership } from "@/components/secacam/SecacamOwnership";
 import { SecacamGallery } from "@/components/secacam/SecacamGallery";
@@ -8,7 +8,6 @@ import { SecacamFeatures } from "@/components/secacam/SecacamFeatures";
 import { SecacamVideos } from "@/components/secacam/SecacamVideos";
 import { SecacamReferences } from "@/components/secacam/SecacamReferences";
 import { Contact } from "@/components/sections/Contact";
-import { Footer } from "@/components/sections/Footer";
 import { translations, type Locale } from "@/lib/i18n/translations";
 import { SECACAM_COVER } from "@/lib/secacam/content";
 
@@ -33,8 +32,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function SecacamCaseStudyPage() {
   return (
-    <>
-      <TopNav page="project" />
+    <SubPage back="work">
       <SecacamHero />
       <SecacamOwnership />
       <SecacamGallery />
@@ -42,7 +40,6 @@ export default function SecacamCaseStudyPage() {
       <SecacamVideos />
       <SecacamReferences />
       <Contact />
-      <Footer />
-    </>
+    </SubPage>
   );
 }

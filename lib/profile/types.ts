@@ -24,6 +24,8 @@ export type RoleId = "designer" | "developer" | "product" | "ai";
 
 export interface WorkItem {
   company: string;
+  /** Company website, linked from the company name. */
+  url?: string;
   title: string;
   date: string;
   current?: boolean;

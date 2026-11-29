@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import "../styles/nino-tokens.css";
 import "../styles/site.css";
 import "../styles/home.css";
+import "../styles/subpages.css";
 import "./globals.css";
 import { getProfile } from "@/lib/profile";
 import { LocaleProvider } from "@/lib/i18n/LocaleProvider";

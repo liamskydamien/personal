@@ -63,10 +63,22 @@ export const profileEn: LocalizedProfileContent = {
   ],
   work: [
     {
+      company: "Valyra Group",
+      url: "https://valyra.com",
+      title: "Product Manager",
+      date: "Oct 2026 — Now",
+      current: true,
+      badges: ["Product Mgmt"],
+      description:
+        "Product Manager at Valyra Group, continuing to build the ZEISS Outdoor apps — now on the Valyra side.",
+      highlights: [
+        "Still working on the apps for ZEISS Outdoor, now under Valyra",
+      ],
+    },
+    {
       company: "ZEISS Group",
       title: "Product Owner — ZEISS Secacam App",
-      date: "2024 — Now",
-      current: true,
+      date: "2024 — Sep 2026",
       badges: ["Remote", "Mobile", "Web", "Product Mgmt"],
       description:
         "Own the development roadmap for the ZEISS Secacam Mobile & Web App — the digital interface for ZEISS trail cameras, with 200,000+ downloads.",

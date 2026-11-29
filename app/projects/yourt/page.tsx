@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
-import { TopNav } from "@/components/TopNav";
+import { SubPage } from "@/components/SubPage";
 import { YourtHero } from "@/components/yourt/YourtHero";
 import { YourtBuild } from "@/components/yourt/YourtBuild";
 import { YourtGallery } from "@/components/yourt/YourtGallery";
 import { YourtFeatures } from "@/components/yourt/YourtFeatures";
 import { YourtCaseStudy } from "@/components/yourt/YourtCaseStudy";
 import { Contact } from "@/components/sections/Contact";
-import { Footer } from "@/components/sections/Footer";
 import { translations, type Locale } from "@/lib/i18n/translations";
 import { YOURT_COVER } from "@/lib/yourt/content";
 
@@ -32,15 +31,13 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function YourtCaseStudyPage() {
   return (
-    <>
-      <TopNav page="project" />
+    <SubPage back="side">
       <YourtHero />
       <YourtBuild />
       <YourtGallery />
       <YourtFeatures />
       <YourtCaseStudy />
       <Contact />
-      <Footer />
-    </>
+    </SubPage>
   );
 }

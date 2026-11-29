@@ -23,7 +23,14 @@ export function Timeline() {
                 <div className="tl-card">
                   <div className="tl-head">
                     <span className="tl-title">{w.title}</span>
-                    <span className="tl-company">· {w.company}</span>
+                    <span className="tl-company">
+                      ·{" "}
+                      {w.url ? (
+                        <a href={w.url} target="_blank" rel="noopener noreferrer">{w.company}</a>
+                      ) : (
+                        w.company
+                      )}
+                    </span>
                   </div>
                   <p className="tl-desc">{w.description}</p>
                   {w.highlights && w.highlights.length > 0 && (

@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
-import { TopNav } from "@/components/TopNav";
+import { SubPage } from "@/components/SubPage";
 import { ImprintHero } from "@/components/ImprintHero";
 import { ImprintContent } from "@/components/ImprintContent";
-import { Footer } from "@/components/sections/Footer";
 import { translations, type Locale } from "@/lib/i18n/translations";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -20,10 +19,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function ImpressumPage() {
   return (
-    <>
-      <TopNav page="background" />
+    <SubPage>
       <ImprintContent />
-      <Footer />
-    </>
+    </SubPage>
   );
 }

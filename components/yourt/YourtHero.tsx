@@ -1,44 +1,41 @@
 'use client';
 
-import Link from "next/link";
+import { CaseHero } from "@/components/case/CaseStudy";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { YOURT_APP_ICON, YOURT_SHOTS, YOURT_SHOT_FRAME } from "@/lib/yourt/content";
+
+const HERO_SHOTS = ["map", "timetable", "expenses"].map(
+  (id) => YOURT_SHOTS.find((s) => s.id === id)!.src,
+);
 
 export function YourtHero() {
   const { t } = useLocale();
-  const h = t.yourt.hero;
+  const y = t.yourt;
+  const h = y.hero;
 
   return (
-    <section className="cs-hero" data-screen-label="Yourt hero">
-      <div className="page">
-        <div style={{ display: "flex", alignItems: "start", gap: 4, flexDirection: "column" }}>
-          <Link href="/#side" className="cs-back">
-            {h.back}
-          </Link>
-          <div className="hero-eyebrow" style={{ marginBottom: 20 }}>
-            <span className="dot" />
-            <span>{h.eyebrow}</span>
-          </div>
-        </div>
-        <h1>
-          {h.headingLead}
-          <span className="grad">{h.headingAccent}</span>
-        </h1>
-        <p className="hero-lede">{h.lede}</p>
-        <div className="cs-meta">
-          <span className="cs-meta-item">{h.metaRole}</span>
-          <span className="cs-meta-item">{h.metaSince}</span>
-          <span className="cs-meta-item">{h.metaScale}</span>
-          <span className="cs-meta-item">{h.metaPlatforms}</span>
-        </div>
-        <div className="cs-cta">
-          <a href="#screens" className="btn btn-primary">
-            {h.ctaScreens}
-          </a>
-          <a href="#build" className="btn btn-ghost">
-            {h.ctaBuild}
-          </a>
-        </div>
-      </div>
-    </section>
+    <CaseHero
+      icon={YOURT_APP_ICON}
+      iconAlt={y.appIconAlt}
+      name="Yourt"
+      headingLead={h.headingLead}
+      headingAccent={h.headingAccent}
+      lede={h.lede}
+      shots={HERO_SHOTS}
+      frame={YOURT_SHOT_FRAME}
+      stats={[
+        { label: h.statLabels.role, value: h.metaRole },
+        { label: h.statLabels.since, value: h.metaSince },
+        { label: h.statLabels.scale, value: h.metaScale },
+        { label: h.statLabels.platforms, value: h.metaPlatforms },
+      ]}
+    >
+      <a href="#showcase" className="btn btn-primary">
+        {h.ctaScreens}
+      </a>
+      <a href="#build" className="btn btn-ghost">
+        {h.ctaBuild}
+      </a>
+    </CaseHero>
   );
 }

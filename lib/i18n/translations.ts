@@ -19,6 +19,8 @@ const en = {
     closeMenu: 'Close menu',
     getInTouch: 'Get in touch',
     navigationLabel: 'Navigation',
+    backToWork: 'Back to work',
+    backToSide: 'Back to side projects',
   },
   hero: {
     line1: 'Designer.',
@@ -99,7 +101,7 @@ const en = {
   timeline: {
     eyebrow: '03 / Experience',
     title: 'A timeline of getting here.',
-    meta: '// 6 roles · 2018 — present',
+    meta: '// 7 roles · 2018 — present',
   },
   projects: {
     eyebrow: '04 / Work',
@@ -134,9 +136,11 @@ const en = {
   },
   home: {
     bio1: [
-      { t: 'Product Owner at ' },
-      { t: 'ZEISS', b: true },
-      { t: '. I design in Figma and build with code.' },
+      { t: 'Product Manager at ' },
+      { t: 'Valyra', b: true },
+      { t: ', building the ' },
+      { t: 'ZEISS Outdoor', b: true },
+      { t: ' apps. I design in Figma and build with code.' },
     ] as RichText,
     bio2: [
       { t: 'Shipping an app with ' },
@@ -153,8 +157,11 @@ const en = {
     emailCta: 'Email me',
     chartHeadline: '200,000+',
     chartSuffix: 'downloads on the app I own',
-    chartPill: '6 roles since 2018',
+    chartPill: '7 roles since 2018',
     legendZeiss: 'ZEISS',
+    legendValyra: 'Valyra',
+    legendZdh: 'ZDH-ZERT',
+    legendFreelance: 'Freelance',
     legendOther: 'Elsewhere',
     flagship: 'Products I own',
     secacamLine: 'The app behind ZEISS trail cameras',
@@ -264,7 +271,7 @@ const en = {
     },
     shots: {
       manage: {
-        caption: 'Every camera, its status and its plan on one screen.',
+        caption: 'Every camera, its status and its plan at a glance.',
         alt: 'App Store screenshot: camera overview showing the service plan, remaining transmissions and a grid of subscribed cameras. Headline on the image (English): “Manage & operate your cameras”.',
       },
       settings: {
@@ -293,8 +300,7 @@ const en = {
       },
     },
     hero: {
-      back: '← Back to work',
-      eyebrow: 'Case study · ZEISS Secacam',
+      statLabels: { role: 'Role', since: 'Timeline', scale: 'Reach', platforms: 'Platforms' },
       headingLead: 'The app with ',
       headingAccent: '200,000+ downloads.',
       lede:
@@ -326,8 +332,9 @@ const en = {
         'Cross-functional and cross-border: frontend on mobile and web, backend and cloud, hardware and firmware, plus design and business. My job is to keep one roadmap legible to all of them.',
     },
     gallery: {
-      eyebrow: '02 / The app',
-      title: 'Seven screens, one product.',
+      eyebrow: '02 / Showcase',
+      title: 'From the forest to your pocket.',
+      lede: 'The product as hunters live with it — a camera fires in the forest, the capture lands on the phone, and the AI sorts the rest.',
       meta: '// swipe, or use the arrows',
     },
     features: {
@@ -387,7 +394,7 @@ const en = {
       title: 'Talking about the product.',
       meta: '// expert talk · brand film · short',
       playLabel: 'Play video',
-      ledBadge: 'I drove this one',
+      ledBadge: 'I starred in it',
       privacyNote:
         'Nothing loads from YouTube until you press play — and then only from youtube-nocookie.com.',
       items: {
@@ -437,7 +444,7 @@ const en = {
       lede:
         '“Which artist are you going to see?” — the one question a festival weekend keeps producing, and the one nobody could answer without a dozen screenshots in a group chat. Yourt puts the lineup, your friends and the shared money in one app.',
       ctaPrimary: 'Open the case study',
-      ctaSecondary: 'See the screens',
+      ctaSecondary: 'Explore the app',
     },
     scroller: {
       label: 'Yourt app screenshots',
@@ -472,8 +479,7 @@ const en = {
       },
     },
     hero: {
-      back: '← Back to side projects',
-      eyebrow: 'Case study · Yourt',
+      statLabels: { role: 'Role', since: 'Timeline', scale: 'Approach', platforms: 'Platforms' },
       headingLead: 'Which artist are ',
       headingAccent: 'you going to see?',
       lede:
@@ -482,7 +488,7 @@ const en = {
       metaSince: 'Idea to working app in 3 weeks',
       metaScale: 'Zero to one with AI',
       metaPlatforms: 'iOS · Android · Web',
-      ctaScreens: 'See the screens',
+      ctaScreens: 'Explore the app',
       ctaBuild: 'How it was built',
     },
     build: {
@@ -505,8 +511,9 @@ const en = {
         'A team of one, with agents doing most of the typing. That shifts the job rather than shrinking it: less time writing code, far more time deciding what should exist, reviewing what came back, and keeping the architecture coherent.',
     },
     gallery: {
-      eyebrow: '02 / The app',
-      title: 'Six screens, one weekend.',
+      eyebrow: '02 / Showcase',
+      title: 'One app for the whole weekend.',
+      lede: 'Planning the lineup, finding the crew and splitting the bill — the festival weekend, the way Yourt sees it.',
       meta: '// swipe, or use the arrows',
     },
     features: {
@@ -612,6 +619,8 @@ const de: typeof en = {
     closeMenu: 'Menü schließen',
     getInTouch: 'Kontakt aufnehmen',
     navigationLabel: 'Navigation',
+    backToWork: 'Zurück zur Arbeit',
+    backToSide: 'Zurück zu den Nebenprojekten',
   },
   hero: {
     line1: 'Designer.',
@@ -692,7 +701,7 @@ const de: typeof en = {
   timeline: {
     eyebrow: '03 / Erfahrung',
     title: 'Ein Zeitstrahl des Weges.',
-    meta: '// 6 Stationen · 2018 — heute',
+    meta: '// 7 Stationen · 2018 — heute',
   },
   projects: {
     eyebrow: '04 / Arbeit',
@@ -727,8 +736,10 @@ const de: typeof en = {
   },
   home: {
     bio1: [
-      { t: 'Product Owner bei ' },
-      { t: 'ZEISS', b: true },
+      { t: 'Product Manager bei ' },
+      { t: 'Valyra', b: true },
+      { t: ' — ich entwickle die Apps für ' },
+      { t: 'ZEISS Outdoor', b: true },
       { t: '. Ich designe in Figma und baue mit Code.' },
     ] as RichText,
     bio2: [
@@ -746,8 +757,11 @@ const de: typeof en = {
     emailCta: 'Schreib mir',
     chartHeadline: '200.000+',
     chartSuffix: 'Downloads der App, die ich verantworte',
-    chartPill: '6 Stationen seit 2018',
+    chartPill: '7 Stationen seit 2018',
     legendZeiss: 'ZEISS',
+    legendValyra: 'Valyra',
+    legendZdh: 'ZDH-ZERT',
+    legendFreelance: 'Selbstständig',
     legendOther: 'Anderswo',
     flagship: 'Meine Produkte',
     secacamLine: 'Die App hinter den ZEISS Wildkameras',
@@ -857,7 +871,7 @@ const de: typeof en = {
     },
     shots: {
       manage: {
-        caption: 'Alle Kameras, ihr Status und ihr Tarif auf einem Screen.',
+        caption: 'Alle Kameras, ihr Status und ihr Tarif auf einen Blick.',
         alt: 'App-Store-Screenshot: Kameraübersicht mit Service-Tarif, verbleibenden Übertragungen und den abonnierten Kameras. Bildüberschrift (englisch): „Manage & operate your cameras“.',
       },
       settings: {
@@ -886,8 +900,7 @@ const de: typeof en = {
       },
     },
     hero: {
-      back: '← Zurück zur Arbeit',
-      eyebrow: 'Case Study · ZEISS Secacam',
+      statLabels: { role: 'Rolle', since: 'Zeitraum', scale: 'Reichweite', platforms: 'Plattformen' },
       headingLead: 'Die App mit ',
       headingAccent: '200.000+ Downloads.',
       lede:
@@ -919,8 +932,9 @@ const de: typeof en = {
         'Crossfunktional und länderübergreifend: Frontend für Mobile und Web, Backend und Cloud, Hardware und Firmware, dazu Design und Business. Meine Aufgabe ist, eine Roadmap für alle lesbar zu halten.',
     },
     gallery: {
-      eyebrow: '02 / Die App',
-      title: 'Sieben Screens, ein Produkt.',
+      eyebrow: '02 / Showcase',
+      title: 'Vom Wald in die Hosentasche.',
+      lede: 'Das Produkt, wie Jäger es erleben — im Revier löst die Kamera aus, die Aufnahme landet auf dem Handy, und die KI sortiert den Rest.',
       meta: '// wischen oder die Pfeile nutzen',
     },
     features: {
@@ -980,7 +994,7 @@ const de: typeof en = {
       title: 'Über das Produkt sprechen.',
       meta: '// expert talk · markenfilm · short',
       playLabel: 'Video abspielen',
-      ledBadge: 'Maßgeblich von mir getrieben',
+      ledBadge: 'Mit mir in der Hauptrolle',
       privacyNote:
         'Vor dem Klick auf Play wird nichts von YouTube geladen — und danach nur von youtube-nocookie.com.',
       items: {
@@ -1030,7 +1044,7 @@ const de: typeof en = {
       lede:
         '„Zu welchem Artist gehst du?“ — die eine Frage, die jedes Festivalwochenende produziert, und die niemand ohne ein Dutzend Screenshots im Gruppenchat beantworten konnte. Yourt bringt Line-up, Freunde und die gemeinsame Kasse in eine App.',
       ctaPrimary: 'Case Study öffnen',
-      ctaSecondary: 'Screens ansehen',
+      ctaSecondary: 'App entdecken',
     },
     scroller: {
       label: 'Screenshots der Yourt App',
@@ -1065,8 +1079,7 @@ const de: typeof en = {
       },
     },
     hero: {
-      back: '← Zurück zu den Nebenprojekten',
-      eyebrow: 'Case Study · Yourt',
+      statLabels: { role: 'Rolle', since: 'Zeitraum', scale: 'Ansatz', platforms: 'Plattformen' },
       headingLead: 'Zu welchem Artist ',
       headingAccent: 'gehst du?',
       lede:
@@ -1075,7 +1088,7 @@ const de: typeof en = {
       metaSince: 'Von der Idee zur App in 3 Wochen',
       metaScale: 'Zero to One mit KI',
       metaPlatforms: 'iOS · Android · Web',
-      ctaScreens: 'Screens ansehen',
+      ctaScreens: 'App entdecken',
       ctaBuild: 'Wie es gebaut wurde',
     },
     build: {
@@ -1098,8 +1111,9 @@ const de: typeof en = {
         'Ein Team aus einer Person — das Tippen übernehmen die Agents. Das verschiebt die Arbeit, statt sie zu verkleinern: weniger Code schreiben, deutlich mehr entscheiden, was überhaupt entstehen soll, prüfen, was zurückkommt, und die Architektur zusammenhalten.',
     },
     gallery: {
-      eyebrow: '02 / Die App',
-      title: 'Sechs Screens, ein Wochenende.',
+      eyebrow: '02 / Showcase',
+      title: 'Eine App für das ganze Wochenende.',
+      lede: 'Line-up planen, die Crew finden, die Kosten teilen — das Festivalwochenende, wie Yourt es sieht.',
       meta: '// wischen oder die Pfeile nutzen',
     },
     features: {

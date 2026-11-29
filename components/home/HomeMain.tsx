@@ -40,6 +40,17 @@ function parseRange(date: string): [number, number] {
   return [start, end];
 }
 
+/** Which legend group a role belongs to; drives the bar's fill. */
+type Employer = "zeiss" | "valyra" | "zdh" | "freelance" | "other";
+
+function employerOf(w: WorkItem): Employer {
+  if (/valyra/i.test(w.company)) return "valyra";
+  if (/zeiss/i.test(w.company)) return "zeiss";
+  if (/zdh/i.test(w.company)) return "zdh";
+  if (/freelance|freiberuflich|self-employed|selbstst/i.test(w.company)) return "freelance";
+  return "other";
+}
+
 /** Career timeline — the analogue of a revenue chart: one bar per role. */
 function CareerChart({ work }: { work: WorkItem[] }) {
   const { t } = useLocale();
@@ -62,7 +73,7 @@ function CareerChart({ work }: { work: WorkItem[] }) {
           const [start, end] = parseRange(w.date);
           const left = ((start - AXIS_START) / span) * 100;
           const width = ((end + 1 - start) / span) * 100;
-          const zeiss = /zeiss/i.test(w.company);
+          const employer = employerOf(w);
           return (
             <li className="lp-gantt-row" key={w.title}>
               <div className="lp-gantt-label" title={`${w.title} · ${w.company}`}>
@@ -71,7 +82,7 @@ function CareerChart({ work }: { work: WorkItem[] }) {
               </div>
               <div className="lp-gantt-track">
                 <div
-                  className={"lp-gantt-bar" + (zeiss ? "" : " lp-hatch") + (w.current ? " lp-gantt-current" : "")}
+                  className={`lp-gantt-bar lp-emp-${employer}` + (w.current ? " lp-gantt-current" : "")}
                   style={{ left: `${left}%`, width: `${width}%` }}
                 >
                   <span>{w.title}</span>
@@ -91,8 +102,11 @@ function CareerChart({ work }: { work: WorkItem[] }) {
       </ul>
 
       <div className="lp-legend">
-        <span><i className="lp-swatch" /> {t.home.legendZeiss}</span>
-        <span><i className="lp-swatch lp-hatch" /> {t.home.legendOther}</span>
+        <span><i className="lp-swatch lp-emp-valyra" /> {t.home.legendValyra}</span>
+        <span><i className="lp-swatch lp-emp-zeiss" /> {t.home.legendZeiss}</span>
+        <span><i className="lp-swatch lp-emp-zdh" /> {t.home.legendZdh}</span>
+        <span><i className="lp-swatch lp-emp-freelance" /> {t.home.legendFreelance}</span>
+        <span><i className="lp-swatch lp-emp-other" /> {t.home.legendOther}</span>
       </div>
     </div>
   );
@@ -236,7 +250,12 @@ export function HomeMain() {
               <li key={w.title}>
                 <div className="lp-list-meta">
                   {w.current && <i className="lp-live" aria-hidden="true" />}
-                  {w.date} · {w.company}
+                  {w.date} ·{" "}
+                  {w.url ? (
+                    <a href={w.url} target="_blank" rel="noopener noreferrer">{w.company}</a>
+                  ) : (
+                    w.company
+                  )}
                 </div>
                 <div className="lp-list-title">{w.title}</div>
               </li>

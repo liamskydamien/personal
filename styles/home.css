@@ -5,7 +5,9 @@
    imprint pages keep the Nino styling from site.css.
    ============================================================ */
 
-.lp {
+/* Palette shared by the home page (.lp) and sub-pages (.lp-sub, see subpages.css) */
+.lp,
+.lp-sub {
   --lp-bg: #070707;
   --lp-card: #141414;
   --lp-muted-bg: #262626;
@@ -14,8 +16,10 @@
   --lp-fg-faint: #6b6b6b;
   --lp-hair: rgba(255, 255, 255, 0.08);
   --lp-hair-hover: rgba(255, 255, 255, 0.18);
-  --lp-accent: var(--nino-emerald-400, #34d399);
+  --lp-accent: #34d399;
+}
 
+.lp {
   position: relative;
   z-index: 1;
   min-height: 100dvh;
@@ -27,8 +31,8 @@
 }
 
 /* The page-wide star field from site.css doesn't belong on this layout. */
-body:has(.lp) { background: #070707; }
-body:has(.lp)::before { display: none; }
+body:has(.lp, .lp-sub) { background: #070707; }
+body:has(.lp, .lp-sub)::before { display: none; }
 
 .lp a { color: inherit; text-decoration: none; }
 .lp h1, .lp h2, .lp h3, .lp p { margin: 0; }
@@ -97,6 +101,7 @@ body:has(.lp)::before { display: none; }
   box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12);
 }
 .lp-avatar-sm { width: 40px; height: 40px; font-size: 14px; box-shadow: none; }
+.lp-avatar-xs { width: 28px; height: 28px; font-size: 11px; box-shadow: none; }
 
 .lp-name {
   margin-top: 20px !important;
@@ -394,14 +399,22 @@ body:has(.lp)::before { display: none; }
   overflow: hidden;
 }
 .lp-gantt-bar span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.lp-gantt-current {
-  background: linear-gradient(to right, #f5f5f5 70%, rgba(245, 245, 245, 0.55));
+/* Employer fills — shared by gantt bars and legend swatches. */
+.lp-emp-zeiss { background: #f5f5f5; color: #141414; }
+.lp-emp-valyra { background: var(--lp-accent); color: #062b1f; }
+.lp-emp-zdh { background: #8a8a8a; color: #141414; }
+.lp-emp-freelance {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.55);
+  color: var(--lp-fg);
 }
-.lp-hatch {
-  background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.35) 0 1.5px, transparent 1.5px 6px) !important;
+.lp-emp-other {
+  background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.35) 0 1.5px, transparent 1.5px 6px);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
-  color: var(--lp-fg) !important;
+  color: var(--lp-fg);
 }
+.lp-gantt-current.lp-emp-zeiss { background: linear-gradient(to right, #f5f5f5 70%, rgba(245, 245, 245, 0.55)); }
+.lp-gantt-current.lp-emp-valyra { background: linear-gradient(to right, var(--lp-accent) 70%, rgba(52, 211, 153, 0.55)); }
 .lp-gantt-axis { margin-top: 2px; }
 .lp-gantt-years {
   display: grid;
@@ -414,14 +427,13 @@ body:has(.lp)::before { display: none; }
   .lp-gantt-axis > div:first-child { display: none; }
 }
 
-.lp-legend { display: flex; gap: 16px; font-size: 12px; color: var(--lp-fg-muted); }
+.lp-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 12px; color: var(--lp-fg-muted); }
 .lp-legend span { display: inline-flex; align-items: center; gap: 6px; }
 .lp-swatch {
   display: inline-block;
   width: 9px;
   height: 9px;
   border-radius: 2px;
-  background: #f5f5f5;
 }
 
 /* ---------- Compact list (side projects) ---------- */
@@ -554,7 +566,7 @@ body:has(.lp)::before { display: none; }
   .lp-aside { padding-top: max(28px, env(safe-area-inset-top)); }
   .lp-aside::before { left: 0; width: 100%; height: 140px; }
   .lp-id { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
-  .lp-avatar { width: 60px; height: 60px; font-size: 21px; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12); }
+  .lp-id .lp-avatar { width: 60px; height: 60px; font-size: 21px; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12); }
   .lp-name { margin-top: 0 !important; font-size: 24px; }
   .lp-location { margin: 2px 0 0; font-size: 13px; }
   .lp-bio { max-width: none; font-size: 15px; }

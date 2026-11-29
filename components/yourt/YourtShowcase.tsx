@@ -74,7 +74,7 @@ export function YourtShowcase() {
           {y.showcase.ctaPrimary}
         </Link>
         <Link
-          href={`${YOURT_CASE_STUDY_PATH}#screens`}
+          href={`${YOURT_CASE_STUDY_PATH}#showcase`}
           className="btn btn-ghost"
           onClick={() =>
             posthog.capture("yourt_cta_clicked", {

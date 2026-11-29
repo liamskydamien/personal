@@ -12,7 +12,8 @@ export function BackgroundHero() {
         <Link
           href="/"
           style={{
-            display: "inline-flex",
+            display: "flex",
+            width: "fit-content",
             alignItems: "center",
             gap: 6,
             fontFamily: "var(--font-mono)",

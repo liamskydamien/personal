@@ -1,0 +1,436 @@
+/* ============================================================
+   Sub-pages (case studies, imprint, background) in the home
+   page's visual language.
+
+   site.css is built on the Nino tokens, so most of the restyle is
+   re-pointing those tokens inside .lp-sub: near-black canvas,
+   #141414 hairline cards, neutral greys, white where Nino used
+   emerald, and Geist Sans everywhere Nino used mono.
+   The rules after the token block cover the few places site.css
+   hard-codes emerald or a decorative treatment.
+   ============================================================ */
+
+.lp-sub {
+  /* emerald scale → neutrals (white is the accent here) */
+  --nino-emerald-300: #f5f5f5;
+  --nino-emerald-400: #e5e5e5;
+  --nino-emerald-500: #d4d4d4;
+  --nino-emerald-600: #e5e5e5;
+  --nino-emerald-700: #a1a1a1;
+
+  --bg-app: var(--lp-bg);
+  --bg-surface: var(--lp-card);
+  --bg-surface-solid: var(--lp-card);
+  --bg-elevated: #1a1a1a;
+  --bg-hover: rgba(255, 255, 255, 0.04);
+  --bg-active: rgba(255, 255, 255, 0.06);
+
+  --fg-primary: var(--lp-fg);
+  --fg-secondary: var(--lp-fg-muted);
+  --fg-tertiary: var(--lp-fg-muted);
+  --fg-muted: var(--lp-fg-faint);
+  --fg-accent: var(--lp-fg);
+  --fg-on-accent: #141414;
+
+  --border-subtle: var(--lp-hair);
+  --border-default: var(--lp-hair);
+  --border-strong: var(--lp-hair-hover);
+  --border-accent: var(--lp-hair-hover);
+
+  --radius-lg: 16px;
+  --radius-xl: 16px;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --shadow-glow-emerald: 0 0 0 2px var(--lp-hair-hover);
+
+  --font-mono: var(--font-sans);
+
+  min-height: 100dvh;
+  background: var(--lp-bg);
+  color: var(--lp-fg);
+}
+.lp-sub ::selection { background: #e5e5e5; color: #141414; }
+
+/* ---------- Header ---------- */
+/* Minimal bar: transparent at the top, glass once scrolled, slides away
+   while scrolling down and returns on any scroll up (see useHideOnScroll). */
+.lp-subhead {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid transparent;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 0.2s ease, border-color 0.2s ease;
+}
+.lp-subhead[data-scrolled] {
+  background: rgba(7, 7, 7, 0.72);
+  backdrop-filter: saturate(140%) blur(12px);
+  -webkit-backdrop-filter: saturate(140%) blur(12px);
+  border-bottom-color: var(--lp-hair);
+}
+.lp-subhead[data-hidden]:not(:focus-within) { transform: translateY(-100%); }
+.lp-subhead-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 56px;
+}
+.lp-subhead a { color: inherit; text-decoration: none; }
+.lp-subhead-id {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.lp-subhead-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: -10px;
+  padding: 6px 12px 6px 10px;
+  border-radius: 999px;
+  font-size: 14px;
+  color: var(--lp-fg-muted) !important;
+  transition: color 0.15s, background-color 0.15s;
+}
+.lp-subhead-back svg { transition: transform 0.2s ease; }
+.lp-subhead-back:hover { color: var(--lp-fg) !important; background: rgba(255, 255, 255, 0.05); }
+.lp-subhead-back:hover svg { transform: translateX(-2px); }
+.lp-subhead-end { display: flex; align-items: center; gap: 12px; }
+.lp-subhead-home { display: inline-flex; border-radius: 999px; }
+.lp-subhead-home .lp-avatar { transition: box-shadow 0.15s; }
+.lp-subhead-home:hover .lp-avatar { box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2); }
+.lp-subhead .lp-btn { padding: 6px 12px; font-size: 13px; }
+.lp-subhead a:focus-visible { outline: 2px solid var(--lp-accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .lp-subhead, .lp-subhead-back svg { transition: none; }
+}
+
+/* ---------- Footer (shared with home) ---------- */
+.lp-sub .lp-footer { margin-top: 24px; }
+.lp-sub .lp-footer a { color: inherit; text-decoration: none; }
+
+/* ---------- Section heads: small title, hairline rule ---------- */
+.lp-sub .section { padding: 64px 0; }
+.lp-sub .section + .section { padding-top: 32px; }
+.lp-sub .section-head {
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding-bottom: 14px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--lp-hair);
+}
+.lp-sub .section-head .eyebrow {
+  flex-basis: 100%;
+  color: var(--lp-fg-faint);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 13px;
+}
+.lp-sub .section-head h2 { font-size: 22px; letter-spacing: -0.02em; }
+.lp-sub .section-head .section-meta { display: none; }
+
+/* ---------- Heroes ---------- */
+/* site.css's .hero is a full-viewport splash with a mesh backdrop; sub-pages want a compact header */
+.lp-sub .hero {
+  display: block;
+  height: auto;
+  padding: 56px 0 8px !important;
+}
+.lp-sub .hero::before,
+.lp-sub .hero::after { display: none; }
+.lp-sub .hero h1 { font-size: clamp(34px, 4.6vw, 52px) !important; }
+
+/* Imprint: plain document with hairline-separated sections */
+.lp-sub .legal-content { padding-top: 56px; padding-bottom: 56px; }
+.lp-sub .legal-section + .legal-section {
+  padding-top: 32px;
+  border-top: 1px solid var(--lp-hair);
+}
+.lp-sub .cs-hero { padding: 56px 0 24px; }
+.lp-sub .cs-hero h1,
+.lp-sub .hero h1 { letter-spacing: -0.03em; }
+.lp-sub .grad,
+.lp-sub .hero h1 .grad,
+.lp-sub .cs-hero h1 .grad {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: var(--lp-fg-muted);
+}
+.lp-sub .hero-eyebrow {
+  background: var(--lp-muted-bg);
+  border: 0;
+  color: #e5e5e5;
+  padding: 4px 10px;
+}
+.lp-sub .hero-eyebrow .dot,
+.lp-sub .cs-meta-item::before { background: var(--lp-accent); }
+.lp-sub .cs-meta { font-size: 13px; }
+.lp-sub .cs-back,
+.lp-sub .legal-back { color: var(--lp-fg-muted); font-size: 13px; }
+.lp-sub .cs-back:hover,
+.lp-sub .legal-back:hover { color: var(--lp-fg); }
+
+/* ---------- Buttons ---------- */
+.lp-sub .btn { border-radius: 10px; font-weight: 500; }
+.lp-sub .btn-primary { background: #e5e5e5; color: #141414; border-color: transparent; }
+.lp-sub .btn-primary:hover { background: #fff; }
+
+/* ---------- Chips → pills ---------- */
+.lp-sub .chip { background: transparent; border-color: var(--lp-hair); color: var(--lp-fg-muted); }
+.lp-sub .chip:hover { background: transparent; border-color: var(--lp-hair-hover); }
+.lp-sub .chip-accent {
+  background: var(--lp-muted-bg);
+  border-color: transparent;
+  color: #e5e5e5;
+}
+
+/* ---------- Things site.css tints emerald directly ---------- */
+.lp-sub .tl-item.current::before,
+.lp-sub .status-dot { background: var(--lp-accent); box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.2); }
+.lp-sub .cs-video-play { background: rgba(255, 255, 255, 0.92); color: #141414; }
+.lp-sub .tl-company,
+.lp-sub .cs-owned-aside-title { color: var(--lp-fg); }
+
+/* cards: hairline ring instead of borders + shadows, like the home grid */
+.lp-sub .cs-owned,
+.lp-sub .cs-feature,
+.lp-sub .tl-card,
+.lp-sub .edu-card {
+  background: var(--lp-card);
+  border-color: var(--lp-hair);
+  box-shadow: none;
+}
+
+@media (max-width: 719px) {
+  .lp-sub .section { padding: 44px 0; }
+  .lp-sub .section + .section { padding-top: 20px; }
+  .lp-sub .cs-hero { padding: 36px 0 16px; }
+  .lp-sub .section-head h2 { font-size: 20px; }
+}
+
+/* ============================================================
+   Product case studies (components/case/CaseStudy.tsx) —
+   boxed cards in the home page's style.
+   ============================================================ */
+
+/* ---------- Hero ---------- */
+.cx-hero { padding: 40px 0 8px; }
+.cx-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: stretch;
+}
+.cx-hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px 24px 24px 0;
+}
+.cx-hero-id {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--lp-fg-muted);
+}
+.cx-hero-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px var(--lp-hair);
+}
+.cx-hero h1 {
+  margin: 0;
+  font-size: clamp(34px, 4.4vw, 54px);
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.lp-sub .cx-hero h1 .grad {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: var(--lp-fg-faint);
+}
+.cx-hero-lede {
+  margin: 20px 0 0;
+  max-width: 56ch;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--lp-fg-muted);
+}
+.cx-hero .cs-cta { margin-top: 28px; }
+
+/* Visual card: three screenshots fanned out over a dot grid */
+.cx-hero-visual {
+  position: relative;
+  min-height: 420px;
+  padding: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 100%, rgba(52, 211, 153, 0.12), transparent 70%),
+    var(--lp-card);
+}
+.cx-hero-visual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 14px 14px;
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+}
+.cx-hero-shot {
+  position: absolute;
+  left: 50%;
+  top: 44px;
+  width: 42%;
+  height: auto;
+  border-radius: 18px;
+  box-shadow: 0 0 0 1px var(--lp-hair-hover), 0 24px 48px rgba(0, 0, 0, 0.5);
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.cx-hero-shot--0 { z-index: 2; transform: translateX(-50%); }
+.cx-hero-shot--1 { z-index: 1; transform: translateX(-118%) translateY(36px) rotate(-7deg) scale(0.9); opacity: 0.85; }
+.cx-hero-shot--2 { z-index: 1; transform: translateX(18%) translateY(36px) rotate(7deg) scale(0.9); opacity: 0.85; }
+@media (hover: hover) {
+  .cx-hero-visual:hover .cx-hero-shot--0 { transform: translateX(-50%) translateY(-6px); }
+  .cx-hero-visual:hover .cx-hero-shot--1 { transform: translateX(-126%) translateY(30px) rotate(-9deg) scale(0.9); }
+  .cx-hero-visual:hover .cx-hero-shot--2 { transform: translateX(26%) translateY(30px) rotate(9deg) scale(0.9); }
+}
+
+/* Stat cards */
+.cx-stats {
+  list-style: none;
+  margin: 40px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.cx-stats .lp-card { gap: 6px; padding: 18px 20px; }
+.cx-stat-label { font-size: 12.5px; color: var(--lp-fg-faint); }
+.cx-stat-value { font-size: 15px; font-weight: 500; letter-spacing: -0.01em; color: var(--lp-fg); }
+
+/* ---------- Role / build bento ---------- */
+.cx-bento {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.cx-span-2 { grid-column: span 2; }
+.cx-span-3 { grid-column: 1 / -1; }
+.cx-bento .lp-card p { margin: 0; color: var(--lp-fg-muted); line-height: 1.6; }
+.cx-lede-card { justify-content: center; padding: 28px; }
+.cx-bento .cx-lede-card p {
+  font-size: 18px;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  color: var(--lp-fg);
+  text-wrap: pretty;
+}
+.cx-card-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--lp-fg);
+}
+.cx-point { gap: 14px; transition: box-shadow 0.15s; }
+.cx-point:hover { box-shadow: 0 0 0 1px var(--lp-hair-hover); }
+.cx-point-num {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--lp-fg-faint);
+}
+.cx-bento .cx-point p { font-size: 14.5px; color: #d4d4d4; }
+.cx-stack-card {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+.cx-stack-card .lp-tags { margin: 0; padding: 0; }
+
+/* ---------- Showcase ---------- */
+.cx-section-lede {
+  margin: -8px 0 28px;
+  max-width: 62ch;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--lp-fg-muted);
+}
+
+/* ---------- Other case-study sections in the boxed style ---------- */
+.lp-sub .cs-feature-grid { gap: 14px; }
+.lp-sub .cs-feature { border: 0; box-shadow: 0 0 0 1px var(--lp-hair); transition: box-shadow 0.15s; }
+.lp-sub .cs-feature:hover { transform: none; box-shadow: 0 0 0 1px var(--lp-hair-hover); }
+.lp-sub .cs-video-grid { gap: 14px; }
+.lp-sub .cs-video {
+  padding: 12px 12px 20px;
+  border-radius: 16px;
+  background: var(--lp-card);
+  box-shadow: 0 0 0 1px var(--lp-hair);
+}
+.lp-sub .cs-video-frame { border-radius: 10px; border-color: var(--lp-hair); }
+.lp-sub .cs-video-meta { padding: 0 8px; }
+.lp-sub .cs-video-badge {
+  background: rgba(0, 0, 0, 0.6);
+  color: #f5f5f5;
+  border-color: transparent;
+  top: 14px;
+  left: 14px;
+  padding: 8px 14px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.lp-sub .cs-refs {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.lp-sub .cs-ref {
+  align-items: center;
+  padding: 16px 18px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--lp-card);
+  box-shadow: 0 0 0 1px var(--lp-hair);
+  transition: box-shadow 0.15s, color 0.15s;
+}
+.lp-sub .cs-ref:hover { padding-left: 18px; box-shadow: 0 0 0 1px var(--lp-hair-hover); }
+
+@media (max-width: 900px) {
+  .cx-hero-grid { grid-template-columns: 1fr; }
+  .cx-hero-copy { padding: 8px 0 16px; }
+  .cx-hero-visual { min-height: 0; aspect-ratio: 4 / 3; }
+  .cx-hero-shot { width: 36%; }
+  .cx-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cx-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cx-span-2 { grid-column: 1 / -1; }
+}
+@media (max-width: 719px) {
+  .cx-hero { padding-top: 16px; }
+  .cx-hero-lede { font-size: 16px; }
+  .cx-hero-visual { aspect-ratio: 1 / 1; }
+  .cx-hero-shot { width: 44%; top: 28px; }
+  .cx-stats, .cx-bento { gap: 10px; }
+  .cx-stats { margin-top: 28px; }
+  .cx-stats .lp-card { padding: 14px 16px; }
+  .cx-stat-value { font-size: 14px; }
+  .cx-bento { grid-template-columns: 1fr; }
+  .cx-lede-card { padding: 20px; }
+  .cx-bento .cx-lede-card p { font-size: 16px; }
+  .lp-sub .cs-refs { grid-template-columns: 1fr; gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cx-hero-shot { transition: none; }
+}
