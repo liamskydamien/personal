@@ -34,6 +34,8 @@ export interface WorkItem {
 
 export interface Project {
   title: string;
+  /** Emoji shown as the card's logo tile on the home page. */
+  icon?: string;
   role: string;
   eyebrow: string;
   description?: string;
@@ -51,6 +53,8 @@ export interface SideProjectLink {
 
 export interface SideProject {
   title: string;
+  /** Emoji shown as the card's logo tile on the home page. */
+  icon?: string;
   grade?: string;
   description: string;
   tags: string[];

@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { cookies } from "next/headers";
 import "../styles/nino-tokens.css";
 import "../styles/site.css";
+import "../styles/home.css";
 import "./globals.css";
 import { getProfile } from "@/lib/profile";
 import { LocaleProvider } from "@/lib/i18n/LocaleProvider";
@@ -49,7 +50,8 @@ export default async function RootLayout({
       data-theme="dark"
       className={`${geistSans.variable} ${geistMono.variable}`}
     >
-      <body>
+      {/* Extensions like ColorZilla inject attributes on <body> before hydration. */}
+      <body suppressHydrationWarning>
         <LocaleProvider locale={locale}>
           <PostHogConsent>{children}</PostHogConsent>
         </LocaleProvider>

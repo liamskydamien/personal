@@ -129,6 +129,7 @@ export const profileEn: LocalizedProfileContent = {
   ],
   projects: [
     {
+      icon: "✨",
       title: "Something new with ZEISS",
       role: "Announcement soon",
       eyebrow: "Coming soon",
@@ -139,6 +140,7 @@ export const profileEn: LocalizedProfileContent = {
       size: "tall",
     },
     {
+      icon: "🌍",
       title: "Dynamic Localisation System",
       role: "Bachelor's Thesis · Grade 1.2",
       eyebrow: "R&D",
@@ -148,6 +150,7 @@ export const profileEn: LocalizedProfileContent = {
       size: "half",
     },
     {
+      icon: "🖥️",
       title: "ZDH-ZERT Website Redesign",
       role: "Sole designer & developer",
       eyebrow: "Web",
@@ -157,6 +160,7 @@ export const profileEn: LocalizedProfileContent = {
       size: "half",
     },
     {
+      icon: "🛒",
       title: "Freelance — 4 client sites",
       role: "Design + build, end-to-end",
       eyebrow: "Client work",
@@ -166,6 +170,7 @@ export const profileEn: LocalizedProfileContent = {
       size: "half",
     },
     {
+      icon: "🎫",
       title: "JIRA Issue Tracking Process",
       role: "Process design",
       eyebrow: "Internal tooling",
@@ -177,6 +182,7 @@ export const profileEn: LocalizedProfileContent = {
   ],
   sideProjects: [
     {
+      icon: "📈",
       title: "Freedom Calc",
       grade: "Exchange · Vietnam",
       description:
@@ -185,6 +191,7 @@ export const profileEn: LocalizedProfileContent = {
       link: { label: "github.com/liamskydamien/freedom-calc", href: "https://github.com/liamskydamien/freedom-calc" },
     },
     {
+      icon: "🎓",
       title: "Aldavia — Student Job Platform",
       grade: "Grade 1.0",
       description:
@@ -193,6 +200,7 @@ export const profileEn: LocalizedProfileContent = {
       link: { label: "github.com/liamskydamien/Aldavia", href: "https://github.com/liamskydamien/Aldavia" },
     },
     {
+      icon: "🗳️",
       title: "IW-Junior Voting App",
       grade: "National competition",
       description:
@@ -200,6 +208,7 @@ export const profileEn: LocalizedProfileContent = {
       tags: ["Figma", "Design Thinking", "Mobile"],
     },
     {
+      icon: "🤖",
       title: "Something new for freelancers & agencies",
       grade: "Coming soon",
       description:

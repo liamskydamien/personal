@@ -16,7 +16,7 @@ const LANGUAGES: { locale: Locale; flag: string; label: string }[] = [
   { locale: 'de', flag: 'de', label: 'DE' },
 ];
 
-function LanguageSelector() {
+export function LanguageSelector() {
   const { locale } = useLocale();
   const router = useRouter();
 

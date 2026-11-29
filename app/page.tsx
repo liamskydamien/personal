@@ -1,23 +1,22 @@
-import { TopNav } from "@/components/TopNav";
-import { Hero } from "@/components/Hero";
-import { About } from "@/components/sections/About";
-import { Skills } from "@/components/sections/Skills";
-import { Projects } from "@/components/sections/Projects";
-import { SideProjects } from "@/components/sections/SideProjects";
-import { Contact } from "@/components/sections/Contact";
-import { Footer } from "@/components/sections/Footer";
+import type { Viewport } from "next";
+import { HomeSidebar } from "@/components/home/HomeSidebar";
+import { HomeFooter, HomeMain } from "@/components/home/HomeMain";
+
+/** Match the mobile browser chrome to the page background. */
+export const viewport: Viewport = {
+  themeColor: "#070707",
+};
 
 export default function Home() {
   return (
-    <>
-      <TopNav page="home" />
-      <Hero />
-      <About />
-      <Skills />
-      <Projects />
-      <SideProjects />
-      <Contact />
-      <Footer />
-    </>
+    <div className="lp" id="home">
+      <div className="lp-shell">
+        <HomeSidebar />
+        <div className="lp-content">
+          <HomeMain />
+          <HomeFooter />
+        </div>
+      </div>
+    </div>
   );
 }
